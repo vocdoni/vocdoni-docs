@@ -1,0 +1,18 @@
+name: Preview
+
+# Publishes the site a PR's CI run built. workflow_run uses main's file, so no code from the PR runs next to the token.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+jobs:
+  preview:
+    if: github.event.workflow_run.event == 'pull_request'
+    uses: vocdoni/vocdoni.io/.github/workflows/preview.yml@main
+    secrets: inherit
