@@ -3,6 +3,40 @@ title: Organizations
 lead: An organization is the account that owns members, groups, processes and API keys. Almost every endpoint is scoped to an organization address.
 group: core_concepts
 order: 10
+seo:
+  en:
+    title: "Organizations | Vocdoni"
+    description: "Create and manage organizations with the Vocdoni API, including users, roles and organization settings."
+  ca:
+    title: "Organitzacions | Vocdoni"
+    description: "Creeu i gestioneu organitzacions amb la Vocdoni API, incloent usuaris, rols i la configuració de l'organització."
+  de:
+    title: "Organisationen | Vocdoni"
+    description: "Erstelle und verwalte Organisationen mit der Vocdoni API, inklusive Nutzer, Rollen und Organisationseinstellungen."
+  el:
+    title: "Οργανισμοί | Vocdoni"
+    description: "Δημιουργήστε και διαχειριστείτε οργανισμούς με το Vocdoni API, συμπεριλαμβανομένων χρηστών, ρόλων και ρυθμίσεων οργανισμού."
+  es:
+    title: "Organizaciones | Vocdoni"
+    description: "Crea y gestiona organizaciones con la API de Vocdoni, incluyendo usuarios, roles y ajustes de la organización."
+  eu:
+    title: "Erakundeak | Vocdoni"
+    description: "Sortu eta kudeatu erakundeak Vocdoni APIarekin, erabiltzaileak, rola eta erakundearen ezarpenak barne."
+  fr:
+    title: "Organisations | Vocdoni"
+    description: "Créez et gérez des organisations avec l'API Vocdoni, y compris les utilisateurs, les rôles et les paramètres d'organisation."
+  hi:
+    title: "संगठन | Vocdoni"
+    description: "Vocdoni API से संगठन बनाएँ और मैनेज करें, जिसमें उपयोगकर्ता, रोल और संगठन की सेटिंग शामिल हैं।"
+  it:
+    title: "Organizzazioni | Vocdoni"
+    description: "Crea e gestisci organizzazioni con la Vocdoni API, inclusi utenti, ruoli e impostazioni dell'organizzazione."
+  pt:
+    title: "Organizações | Vocdoni"
+    description: "Crie e faça a gestão de organizações com a Vocdoni API, incluindo utilizadores, funções e definições da organização."
+  pt-br:
+    title: "Organizações | Vocdoni"
+    description: "Crie e gerencie organizações com a API da Vocdoni, incluindo usuários, funções e configurações da organização."
 ---
 
 > [!NOTE] Managing organizations for customers?

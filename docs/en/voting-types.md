@@ -3,6 +3,10 @@ title: Voting types
 lead: How to shape a question's ballot - four named types out of the box, and anything else through a raw override. Each question in a process picks its own type, so one process can mix them.
 group: core_concepts
 order: 42
+seo:
+  en:
+    title: "Voting types | Vocdoni"
+    description: "How to shape a question's ballot - four named types out of the box, and anything else through a raw override. Each question in a process picks its own type, so one process can mix them."
 ---
 
 Each **question** in a [process](/developers/docs/voting-processes) shapes its own ballot. You pick a

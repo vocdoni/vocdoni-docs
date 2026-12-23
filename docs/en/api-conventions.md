@@ -3,6 +3,10 @@ title: API conventions
 lead: Rules that hold across the whole SaaS API - the base URL and auth header, how identifiers work, the async job pattern, pagination, errors, and how multilanguage text is encoded.
 group: core_concepts
 order: 5
+seo:
+  en:
+    title: "API conventions | Vocdoni"
+    description: "Rules that hold across the whole SaaS API - the base URL and auth header, how identifiers work, the async job pattern, pagination, errors, and how multilanguage text is encoded."
 ---
 
 ## Base URL and authentication

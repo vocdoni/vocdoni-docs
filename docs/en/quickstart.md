@@ -3,6 +3,40 @@ title: Quickstart
 lead: Run a full election end to end - create a managed organization, add a voter, open a voting process with an inline census, publish it, and read the tally. Examples are cURL, with TypeScript SDK, C# and Python variants; any HTTP client works the same way.
 group: get_started
 order: 10
+seo:
+  en:
+    title: "API quickstart | Vocdoni"
+    description: "Run your first election end to end with the Vocdoni API: authenticate, create an organization, build and publish a census, create a process and read results."
+  ca:
+    title: "Guia ràpida de l'API | Vocdoni"
+    description: "Feu la vostra primera elecció de punta a punta amb la Vocdoni API: autentiqueu-vos, creeu una organització, construïu i publiqueu un cens, creeu un procés i consulteu els resultats."
+  de:
+    title: "Schnellstart API | Vocdoni"
+    description: "Führe deine erste Abstimmung von Anfang bis Ende mit der Vocdoni API durch: Authentifizierung, eine Organisation erstellen, eine Teilnehmerliste erstellen und veröffentlichen, einen Prozess erstellen und Ergebnisse auslesen."
+  el:
+    title: "Γρήγορη εκκίνηση API | Vocdoni"
+    description: "Διεξάγετε την πρώτη σας εκλογή από άκρο σε άκρο με το Vocdoni API: κάνετε ταυτοποίηση, δημιουργείτε έναν οργανισμό, φτιάχνετε και δημοσιεύετε ένα μητρώο, δημιουργείτε μια διαδικασία και διαβάζετε τα αποτελέσματα."
+  es:
+    title: "Inicio rápido de la API | Vocdoni"
+    description: "Realiza tu primera elección de principio a fin con la API de Vocdoni: autentícate, crea una organización, construye y publica un censo, crea un proceso y consulta los resultados."
+  eu:
+    title: "APIaren abiapuntu azkarra | Vocdoni"
+    description: "Egin zure lehen hauteskundea end-to-end Vocdoni APIarekin: autentifikatu, erakunde bat sortu, errolda bat eraiki eta argitaratu, prozesu bat sortu eta emaitzak irakurri."
+  fr:
+    title: "Démarrage rapide de l’API | Vocdoni"
+    description: "Menez votre première élection de bout en bout avec l’API Vocdoni : authentifiez-vous, créez une organisation, construisez et publiez une liste électorale, créez un processus et lisez les résultats."
+  hi:
+    title: "API क्विकस्टार्ट | Vocdoni"
+    description: "Vocdoni API से अपना पहला चुनाव शुरू से आखिर तक कराएँ: ऑथेंटिकेट करें, संगठन बनाएँ, मतदाता सूची तैयार करके प्रकाशित करें, प्रक्रिया बनाएँ और परिणाम पढ़ें।"
+  it:
+    title: "Guida rapida API | Vocdoni"
+    description: "Esegui la tua prima elezione end-to-end con la Vocdoni API: autentica, crea un'organizzazione, costruisci e pubblica un censimento, crea un processo e leggi i risultati."
+  pt:
+    title: "Início rápido da API | Vocdoni"
+    description: "Faça a sua primeira votação de ponta a ponta com a Vocdoni API: autentique-se, crie uma organização, construa e publique uma lista de participantes, crie um processo e leia os resultados."
+  pt-br:
+    title: "Início rápido da API | Vocdoni"
+    description: "Realize sua primeira eleição de ponta a ponta com a API da Vocdoni: autentique, crie uma organização, crie e publique uma lista de participantes, crie um processo e consulte os resultados."
 ---
 
 This runs the entire lifecycle once: create a managed organization for a customer, add a voter, open a

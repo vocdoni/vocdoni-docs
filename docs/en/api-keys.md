@@ -3,6 +3,40 @@ title: API keys
 lead: API keys let your backend authenticate without a password. Each key belongs to an organization, carries a set of scopes and an optional expiry, and can be revoked at any time.
 group: integrator_platform
 order: 20
+seo:
+  en:
+    title: "API keys | Vocdoni"
+    description: "Create, list and revoke scoped API keys for the Vocdoni API, and follow best practices for storing and rotating secrets."
+  ca:
+    title: "Claus d'API | Vocdoni"
+    description: "Creeu, llisteu i revoqueu claus d'API amb abast per a la Vocdoni API, i seguiu les bones pràctiques per emmagatzemar i rotar secrets."
+  de:
+    title: "API-Schlüssel | Vocdoni"
+    description: "Erstelle, liste und widerrufe bereichsbezogene API-Schlüssel für die Vocdoni API und halte bewährte Methoden zum Speichern und Rotieren von Secrets ein."
+  el:
+    title: "Κλειδιά API | Vocdoni"
+    description: "Δημιουργήστε, εμφανίστε και ανακαλέστε API κλειδιά με περιορισμένο πεδίο για το Vocdoni API και ακολουθήστε βέλτιστες πρακτικές για την αποθήκευση και την περιοδική εναλλαγή των μυστικών."
+  es:
+    title: "Claves de API | Vocdoni"
+    description: "Crea, lista y revoca claves de API con alcance para la API de Vocdoni, y sigue las buenas prácticas para guardar y rotar secretos."
+  eu:
+    title: "API-gakoak | Vocdoni"
+    description: "Sortu, zerrendatu eta baliogabetu esparruko API-gakoak Vocdoni APIarentzat, eta jarraitu sekretuak gordetzeko eta biratzeko jardunbide egokiei."
+  fr:
+    title: "Clés d'API | Vocdoni"
+    description: "Créez, listez et révoquez des clés d'API à portée pour l'API Vocdoni, et suivez les bonnes pratiques pour stocker et faire tourner les secrets."
+  hi:
+    title: "API कीज़ | Vocdoni"
+    description: "Vocdoni API के लिए सीमित दायरे वाली API कीज़ बनाएँ, देखें और रद्द करें, और सीक्रेट्स को सहेजने व बदलने के बेहतर तरीके अपनाएँ।"
+  it:
+    title: "Chiavi API | Vocdoni"
+    description: "Crea, elenca e revoca chiavi API con ambito per la Vocdoni API e segui le migliori pratiche per salvare e ruotare i segreti."
+  pt:
+    title: "Chaves de API | Vocdoni"
+    description: "Crie, liste e revogue chaves de API com âmbito para a Vocdoni API e siga as melhores práticas para guardar e rotacionar segredos."
+  pt-br:
+    title: "Chaves de API | Vocdoni"
+    description: "Crie, liste e revogue chaves de API com escopo para a Vocdoni API, e siga as melhores práticas para armazenar e rotacionar segredos."
 ---
 
 An **API key** authenticates your backend without a password. The key *is* your integrator identity:

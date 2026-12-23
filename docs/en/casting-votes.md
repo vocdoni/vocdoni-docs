@@ -4,6 +4,10 @@ lead: How a voter actually votes - authenticate once against the process census,
 group: core_concepts
 order: 45
 skill: vocdoni-integrator-sdk
+seo:
+  en:
+    title: "Casting votes | Vocdoni"
+    description: "How a voter actually votes - authenticate once against the process census, get the credential service to sign a ballot per question, then relay the signed envelope. The SDK's voting package does the signing for you; the SaaS relays the ballot, reading a plaintext one only to check it follows the question's rules, while an encrypted one stays sealed."
 ---
 
 Casting a vote is the only step with client-side cryptography. Everything else in the API is a plain

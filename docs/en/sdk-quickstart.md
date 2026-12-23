@@ -21,6 +21,10 @@ reference:
       href: '{{SDK_URL}}'
       icon: github
       external: true
+seo:
+  en:
+    title: "SDK quickstart | Vocdoni"
+    description: "Install the TypeScript SDK, initialize the API client, and cast your first vote. The SDK talks only to the Vocdoni SaaS API - never the blockchain directly."
 ---
 
 The TypeScript SDK is the client-side half of an integration: it runs in the voter's browser to

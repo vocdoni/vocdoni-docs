@@ -3,6 +3,40 @@ title: Census
 lead: A census is the who-can-vote list and how they prove who they are. It is declared inline when you create a process - no separate create-and-publish step - and its type is inferred from the fields you pick.
 group: core_concepts
 order: 30
+seo:
+  en:
+    title: "Census | Vocdoni"
+    description: "Create, populate and publish a census with the Vocdoni API, choosing authentication and two-factor fields and optional vote weighting."
+  ca:
+    title: "Cens | Vocdoni"
+    description: "Creeu, empleneu i publiqueu un cens amb la Vocdoni API, escollint camps d'autenticació i de dos factors, i un pes del vot opcional."
+  de:
+    title: "Teilnehmerliste | Vocdoni"
+    description: "Erstelle, fülle und veröffentliche eine Teilnehmerliste mit der Vocdoni API. Wähle dafür Authentifizierung und Zwei-Faktor-Felder sowie optionales Stimmgewicht."
+  el:
+    title: "Μητρώο μελών | Vocdoni"
+    description: "Δημιουργήστε, συμπληρώστε και δημοσιεύστε ένα μητρώο μελών με το Vocdoni API, επιλέγοντας πεδία ταυτοποίησης και δύο παραγόντων και προαιρετική στάθμιση ψήφων."
+  es:
+    title: "Censo | Vocdoni"
+    description: "Crea, rellena y publica un censo con la API de Vocdoni, eligiendo los campos de autenticación y de dos factores, y la ponderación opcional del voto."
+  eu:
+    title: "Errolda | Vocdoni"
+    description: "Sortu, bete eta argitaratu errolda bat Vocdoni APIarekin, autentifikazioak eta bi faktoreko eremuak aukeratuz, baita hautuaren pisu aukerakoa ere."
+  fr:
+    title: "Liste électorale | Vocdoni"
+    description: "Créez, alimentez et publiez une liste électorale avec l'API Vocdoni, en choisissant les champs d'authentification, de double authentification et une pondération optionnelle du vote."
+  hi:
+    title: "मतदाता सूची | Vocdoni"
+    description: "Vocdoni API से मतदाता सूची बनाएँ, उसमें डेटा भरें और प्रकाशित करें, साथ ही पहचान-पुष्टि व 2FA फ़ील्ड और वोटों को अलग-अलग भार देने का विकल्प चुनें।"
+  it:
+    title: "Censimento | Vocdoni"
+    description: "Crea, popola e pubblica un censimento con la Vocdoni API, scegliendo i campi di autenticazione e a due fattori e la ponderazione del voto opzionale."
+  pt:
+    title: "Lista de participantes | Vocdoni"
+    description: "Crie, preencha e publique uma lista de participantes com a Vocdoni API, escolhendo campos de autenticação, dois fatores e ponderação de voto opcional."
+  pt-br:
+    title: "Lista de participantes | Vocdoni"
+    description: "Crie, preencha e publique uma lista de participantes com a Vocdoni API, escolhendo os campos de autenticação e de duas etapas, além de uma ponderação opcional do voto."
 ---
 
 A **census** is the eligible-voter list plus the rules for how a voter authenticates. You no longer

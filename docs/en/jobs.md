@@ -3,6 +3,40 @@ title: Jobs
 lead: Some operations take longer than a single request should wait - process publishing and status changes, and bulk member imports sent with ?async=true. These return a job id you poll until the work finishes.
 group: core_concepts
 order: 60
+seo:
+  en:
+    title: "Jobs and async operations | Vocdoni"
+    description: "Handle long-running Vocdoni operations with the async job model: enqueue work, poll job status and react to completion or failure."
+  ca:
+    title: "Treballs i operacions asíncrones | Vocdoni"
+    description: "Gestioneu operacions de Vocdoni de llarga durada amb el model de treballs asíncrons: poseu la feina en cua, consulteu l'estat del treball i reaccioneu quan s'acabi o falli."
+  de:
+    title: "Jobs und asynchrone Vorgänge | Vocdoni"
+    description: "Bearbeite langlaufende Vocdoni-Vorgänge mit dem Async-Job-Modell: Arbeit einreihen, den Job-Status abfragen und auf Abschluss oder Fehler reagieren."
+  el:
+    title: "Εργασίες και ασύγχρονες λειτουργίες | Vocdoni"
+    description: "Διαχειριστείτε λειτουργίες του Vocdoni μεγάλης διάρκειας με το ασύγχρονο μοντέλο εργασιών: βάλτε εργασίες σε ουρά, παρακολουθήστε την κατάσταση της εργασίας και αντιδράστε στην ολοκλήρωση ή στην αποτυχία."
+  es:
+    title: "Trabajos y operaciones asíncronas | Vocdoni"
+    description: "Gestiona operaciones de Vocdoni de larga duración con el modelo de trabajos asíncronos: pon tareas en cola, consulta el estado del trabajo y actúa ante la finalización o el fallo."
+  eu:
+    title: "Lan-eginkizunak eta eragiketa asinkronoak | Vocdoni"
+    description: "Kudeatu iraupen luzeko Vocdoni operazioak lan-eginkizunaren (async) eredua erabiliz: ilaran jarri lana, egiaztatu lanaren egoera eta erreakzionatu amaierara edo porrotara."
+  fr:
+    title: "Tâches et opérations asynchrones | Vocdoni"
+    description: "Gérez des opérations Vocdoni de longue durée avec le modèle de tâches asynchrones : mettez le travail en file, vérifiez l'état de la tâche et réagissez à sa réussite ou à son échec."
+  hi:
+    title: "जॉब्स और एसिंक ऑपरेशन | Vocdoni"
+    description: "एसिंक जॉब मॉडल से Vocdoni के लंबे समय तक चलने वाले ऑपरेशन संभालें: काम को कतार में डालें, जॉब की स्थिति देखते रहें और पूरा होने या फेल होने पर प्रतिक्रिया दें।"
+  it:
+    title: "Job e operazioni asincrone | Vocdoni"
+    description: "Gestisci operazioni Vocdoni di lunga durata con il modello di job asincroni: accoda le attività, controlla lo stato del job e reagisci al completamento o al fallimento."
+  pt:
+    title: "Tarefas e operações assíncronas | Vocdoni"
+    description: "Gerir operações longas da Vocdoni com o modelo de tarefas assíncronas: enfileire trabalhos, consulte o estado das tarefas e reaja à conclusão ou falha."
+  pt-br:
+    title: "Jobs e operações assíncronas | Vocdoni"
+    description: "Lide com operações Vocdoni de longa duração usando o modelo de jobs assíncronos: enfileire tarefas, consulte o status do job e reaja à conclusão ou à falha."
 ---
 
 Anything that touches the chain - publishing a process, changing its status, relaying a vote - and
