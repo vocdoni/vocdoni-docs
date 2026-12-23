@@ -24,3 +24,30 @@ Docs of an SDK change merge only after the SDK's `chore(release): version packag
 
 Conventional commits, lines up to 120 characters. `pnpm install && pnpm test` runs the checks, as CI does. It needs Node 22.18 or later, built
 with type stripping (some distribution packages are not; the nodejs.org builds are).
+
+## Requiring docs from another repository
+
+`.github/workflows/require-docs.yml` is a reusable workflow that fails a PR changing the public API unless its body names its docs. The caller
+runs on every PR, without a `paths` filter, because a required check that never reports blocks the merge:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  docs:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: vocdoni/vocdoni-docs/.github/workflows/require-docs.yml@<full commit sha>
+    with:
+      paths: '^api/'
+```
+
+- `paths`: regex of the public surface; Go test files never count.
+- `changesets: true`: a changeset with a `minor` or `major` bump counts as public surface.
+- `breaking_changelog: true`: the docs PR of a breaking PR (`!` in its title) must carry a changelog entry with `breaking: true`.
+
+The PR body has one or more lines of its own, `Docs: vocdoni/vocdoni-docs#<n>` or `Docs: none, <reason>`. The docs PR may still be open. Lines inside
+HTML comments do not count.
