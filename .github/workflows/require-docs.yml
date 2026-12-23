@@ -1,0 +1,134 @@
+name: Require docs
+
+# A PR that changes the public API names its docs PR in its body, `Docs: vocdoni/vocdoni-docs#<n>`, or says why it needs
+# none, `Docs: none, <reason>`. The caller triggers on every PR: a required check that never reports blocks the merge.
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: JavaScript regex of the repository's public surface; Go test files never count
+        type: string
+        default: ''
+      changesets:
+        description: A changeset with a minor or major bump counts as public surface
+        type: boolean
+        default: false
+      breaking_changelog:
+        description: The docs PR of a breaking PR must add a changelog entry marked breaking
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  line:
+    runs-on: ${{ github.event.repository.private && 'self-hosted' || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PATHS: ${{ inputs.paths }}
+          CHANGESETS: ${{ inputs.changesets }}
+          BREAKING_CHANGELOG: ${{ inputs.breaking_changelog }}
+        with:
+          script: |
+            const { PATHS, CHANGESETS, BREAKING_CHANGELOG } = process.env
+            const usage = 'Add "Docs: vocdoni/vocdoni-docs#<n>" or "Docs: none, <reason>" on its own line of the PR body. '
+              + '"none" needs a reason. Several lines are allowed.'
+            const BOTS = ['dependabot[bot]', 'renovate[bot]', 'github-actions[bot]']
+            const BUMP = /^\s*["']?[\w./@-]+["']?\s*:\s*(["']?)(?:minor|major)\1\s*(?:\s#.*)?$/m
+            const BREAKING_ENTRY = /^breaking:\s*true\s*(?:\s#.*)?$/m
+            const ENTRY_PATH = new RegExp('^changelog/(?:unreleased|v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?|\\d{4}-\\d{2}-\\d{2})'
+              + '/(?!index\\.md$)[^/]+\\.md$')
+
+            const filesOf = (ref) => github.paginate(github.rest.pulls.listFiles, { ...ref, per_page: 100 })
+
+            // Frontmatter of a markdown file at a commit. The patch is no substitute: GitHub leaves it out of large diffs.
+            async function frontmatterAt(repo, sha, file) {
+              const unreadable = `GitHub cannot return ${file} at ${sha}, so this check cannot read it.`
+              let data
+              try {
+                ({ data } = await github.rest.repos.getContent({ ...repo, path: file, ref: sha }))
+              } catch (error) {
+                if (error.status !== 404) throw error
+                throw new Error(unreadable)
+              }
+              // Over 1 MB GitHub answers without the content.
+              if (data.type !== 'file' || data.encoding !== 'base64') throw new Error(unreadable)
+              const text = Buffer.from(data.content, 'base64').toString('utf8')
+              return /^\s*---([\s\S]*?)\n\s*---/.exec(text)?.[1] ?? ''
+            }
+
+            async function anyMatches(files, repo, sha, pattern) {
+              for (const file of files) if (pattern.test(await frontmatterAt(repo, sha, file.filename))) return true
+              return false
+            }
+
+            // The values of the Docs: lines, read as body_field does in vocdoni-infra's scripts/lib/manifest.sh.
+            const docsValues = (body) => body
+              .replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+              .replaceAll('\r', '')
+              .split('\n')
+              .map((line) => /^[ \t]*(?:[-*+][ \t]+)?`?Docs:[ \t]*(.*[^ \t])[ \t]*$/i.exec(line)?.[1])
+              .filter((value) => value !== undefined)
+              .map((value) => value.replace(/^`([^`]*)`$/, '$1').replace(/^([^`]*)`$/, '$1'))
+            const docsNumber = (value) => /^vocdoni\/vocdoni-docs#([0-9]+)$/.exec(value)?.[1]
+            const isNone = (value) => {
+              const reason = /^none,(.*)$/i.exec(value)?.[1].trim()
+              return Boolean(reason) && !/^<[^>]*>$/.test(reason)
+            }
+
+            // merge_group, push and dispatch runs have no PR to read.
+            if (!context.payload.pull_request) return core.info('Not a pull request event: nothing to check.')
+            // Read again instead of using the event: a re-run must see the current title and body.
+            const pull = { ...context.repo, pull_number: context.payload.pull_request.number }
+            const { data: pr } = await github.rest.pulls.get(pull)
+            if (BOTS.includes(pr.user.login)) return core.info('Bot PR: no Docs: line needed.')
+
+            const files = await filesOf(pull)
+            const breaking = /^[a-z]+(\([^)]*\))?!:/i.test(pr.title)
+            const names = files.flatMap((f) => [f.filename, f.previous_filename]).filter(Boolean)
+            const inPaths = PATHS !== '' && names.some((n) => new RegExp(PATHS).test(n) && !/_test\.go$/.test(n))
+            const changesets = CHANGESETS === 'true'
+              ? files.filter((f) => /^\.changeset\/[^/]+\.md$/.test(f.filename) && f.status !== 'removed')
+              : []
+            // Heads are read in the base repository: it serves those of fork PRs too, even after the fork is deleted.
+            if (!breaking && !inPaths && !(await anyMatches(changesets, context.repo, pr.head.sha, BUMP))) {
+              return core.info('Outside the public surface.')
+            }
+
+            const values = docsValues(pr.body ?? '')
+            if (values.length === 0) return core.setFailed(`This PR changes the public API and has no Docs: line. ${usage}`)
+            const none = values.some(isNone)
+            const numbers = values.map(docsNumber).filter(Boolean)
+            if (!none && numbers.length === 0) {
+              return core.setFailed(`No valid Docs: line, found ${values.map((v) => `"Docs: ${v}"`).join(', ')}. ${usage}`)
+            }
+
+            const needsEntry = breaking && BREAKING_CHANGELOG === 'true' && !none
+            const docsRepo = { owner: 'vocdoni', repo: 'vocdoni-docs' }
+            let marked = false
+            for (const number of numbers) {
+              const ref = { ...docsRepo, pull_number: Number(number) }
+              let docs
+              try {
+                docs = (await github.rest.pulls.get(ref)).data
+              } catch (error) {
+                if (error.status !== 404) throw error
+                return core.setFailed(`vocdoni/vocdoni-docs#${number} is not a pull request.`)
+              }
+              if (docs.state === 'closed' && !docs.merged_at) {
+                return core.setFailed(`vocdoni/vocdoni-docs#${number} was closed without merging.`)
+              }
+              if (!needsEntry || marked) continue
+              const entries = (await filesOf(ref)).filter(
+                (f) => ['added', 'modified', 'renamed'].includes(f.status) && ENTRY_PATH.test(f.filename)
+              )
+              // Read at the PR's head, as a promotion may have moved the entry since.
+              marked = await anyMatches(entries, docsRepo, docs.head.sha, BREAKING_ENTRY)
+            }
+            if (needsEntry && !marked) {
+              return core.setFailed('Breaking PR: its docs PR must add changelog/unreleased/<slug>.md with "breaking: true".')
+            }
+            core.info('The Docs: line is valid.')
