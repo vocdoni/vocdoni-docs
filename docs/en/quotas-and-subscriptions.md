@@ -3,6 +3,40 @@ title: Billing and limits
 lead: Every voting process is paid when it is published, from a prepaid credit wallet. Read how a process is priced, how the wallet works, the fixed limits every organization has, and what your integrator account can see and cap.
 group: integrator_platform
 order: 30
+seo:
+  en:
+    title: "Billing and limits | Vocdoni"
+    description: "See how a Vocdoni voting process is priced and paid from a prepaid credit wallet, the fixed limits every organization has, and what an integrator account can read and cap."
+  ca:
+    title: "Facturació i límits | Vocdoni"
+    description: "Descobriu com es calcula el preu d'un procés de votació de Vocdoni i com es paga des d'un moneder de crèdits de prepagament, els límits fixos de cada organització i què pot consultar i limitar un compte d'integrador."
+  de:
+    title: "Abrechnung und Limits | Vocdoni"
+    description: "Erfahre, wie ein Vocdoni-Abstimmungsprozess bepreist und aus einem Prepaid-Guthaben bezahlt wird, welche festen Limits für jede Organisation gelten und was ein Integrator-Konto einsehen und begrenzen kann."
+  el:
+    title: "Χρέωση και όρια | Vocdoni"
+    description: "Δείτε πώς τιμολογείται μια διαδικασία ψηφοφορίας του Vocdoni και πώς πληρώνεται από ένα προπληρωμένο πορτοφόλι πιστώσεων, τα σταθερά όρια κάθε οργανισμού και τι μπορεί να δει και να περιορίσει ένας λογαριασμός ενσωματωτή."
+  es:
+    title: "Facturación y límites | Vocdoni"
+    description: "Descubre cómo se calcula el precio de un proceso de votación de Vocdoni y cómo se paga desde un monedero de créditos prepago, los límites fijos de cada organización y lo que una cuenta de integrador puede consultar y limitar."
+  eu:
+    title: "Fakturazioa eta mugak | Vocdoni"
+    description: "Ikusi nola kalkulatzen den Vocdoni bozketa-prozesu baten prezioa eta nola ordaintzen den aurrez ordaindutako krediturako diru-zorro batetik, erakunde bakoitzaren muga finkoak, eta integratzaile-kontu batek zer kontsulta eta muga dezakeen."
+  fr:
+    title: "Facturation et limites | Vocdoni"
+    description: "Découvrez comment un processus de vote Vocdoni est tarifé et payé depuis un portefeuille de crédits prépayés, les limites fixes de chaque organisation, et ce qu'un compte intégrateur peut consulter et plafonner."
+  hi:
+    title: "बिलिंग और सीमाएँ | Vocdoni"
+    description: "जानें कि Vocdoni की वोटिंग प्रक्रिया की कीमत कैसे तय होती है और प्रीपेड क्रेडिट वॉलेट से उसका भुगतान कैसे होता है, हर संगठन की तय सीमाएँ क्या हैं, और इंटीग्रेटर अकाउंट क्या देख और सीमित कर सकता है।"
+  it:
+    title: "Fatturazione e limiti | Vocdoni"
+    description: "Scopri come viene calcolato il prezzo di un processo di voto Vocdoni e come viene pagato da un portafoglio di crediti prepagato, i limiti fissi di ogni organizzazione e cosa può consultare e limitare un account integratore."
+  pt:
+    title: "Faturação e limites | Vocdoni"
+    description: "Veja como é calculado o preço de um processo de votação da Vocdoni e como é pago a partir de uma carteira de créditos pré-paga, os limites fixos de cada organização e o que uma conta de integrador pode consultar e limitar."
+  pt-br:
+    title: "Faturamento e limites | Vocdoni"
+    description: "Veja como um processo de votação da Vocdoni é precificado e pago a partir de uma carteira de créditos pré-paga, os limites fixos de cada organização e o que uma conta de integrador pode consultar e limitar."
 ---
 
 There are no plans or subscriptions. Every organization pays **per process**: a process is priced

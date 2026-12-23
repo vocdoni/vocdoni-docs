@@ -26,6 +26,40 @@ reference:
       href: '{{GITHUB_URL}}'
       icon: github
       external: true
+seo:
+  en:
+    title: "SDKs and tools | Vocdoni"
+    description: "Choose between the Vocdoni REST API and the TypeScript SDK, and find the tools, references and repositories you need to integrate."
+  ca:
+    title: "SDKs i eines | Vocdoni"
+    description: "Trieu entre la Vocdoni REST API i el SDK de TypeScript, i trobeu les eines, les referències i els repositoris que necessiteu per integrar-s'hi."
+  de:
+    title: "SDKs und Tools | Vocdoni"
+    description: "Wähle zwischen der Vocdoni REST API und dem TypeScript SDK und finde die Tools, Referenzen und Repositories, die du brauchst, um zu integrieren."
+  el:
+    title: "SDKs και εργαλεία | Vocdoni"
+    description: "Επιλέξτε ανάμεσα στο Vocdoni REST API και στο TypeScript SDK, και βρείτε τα εργαλεία, τις αναφορές και τα αποθετήρια που χρειάζεστε για να ενσωματώσετε τη λύση."
+  es:
+    title: "SDKs y herramientas | Vocdoni"
+    description: "Elige entre la API REST de Vocdoni y el SDK de TypeScript, y encuentra las herramientas, referencias y repositorios que necesitas para integrarte."
+  eu:
+    title: "SDKak eta tresnak | Vocdoni"
+    description: "Aukeratu Vocdoni REST APIa edo TypeScript SDKa, eta integratzeko behar dituzun tresnak, erreferentziak eta biltegiak aurkitu."
+  fr:
+    title: "SDK et outils | Vocdoni"
+    description: "Choisissez entre l’API REST Vocdoni et le SDK TypeScript, et trouvez les outils, références et dépôts dont vous avez besoin pour intégrer la solution."
+  hi:
+    title: "SDK और टूल | Vocdoni"
+    description: "Vocdoni के REST API और TypeScript SDK में से चुनें, और इंटीग्रेशन के लिए ज़रूरी टूल, रेफ़रेंस और रिपॉज़िटरी ढूँढें।"
+  it:
+    title: "SDK e strumenti | Vocdoni"
+    description: "Scegli tra la REST API Vocdoni e il TypeScript SDK, e trova gli strumenti, i riferimenti e i repository che ti servono per integrare."
+  pt:
+    title: "SDKs e ferramentas | Vocdoni"
+    description: "Escolha entre a API REST da Vocdoni e o SDK em TypeScript, e encontre as ferramentas, referências e repositórios de que precisa para integrar."
+  pt-br:
+    title: "SDKs e ferramentas | Vocdoni"
+    description: "Escolha entre a API REST da Vocdoni e o SDK TypeScript e encontre as ferramentas, referências e repositórios de que você precisa para integrar."
 ---
 
 There are two ways to integrate with Vocdoni: the documented **REST API**, and a lower-level

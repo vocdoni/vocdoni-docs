@@ -3,6 +3,40 @@ title: Managed organizations
 lead: As an integrator you can provision sub-organizations on behalf of your own customers, each isolated with its own address, members and elections, all under your integrator account.
 group: integrator_platform
 order: 40
+seo:
+  en:
+    title: "Managed organizations | Vocdoni"
+    description: "Provision and manage sub-organizations for your own customers as a Vocdoni integrator, pay for their processes from your wallet and cap what each one spends."
+  ca:
+    title: "Organitzacions gestionades | Vocdoni"
+    description: "Creeu i gestioneu suborganitzacions per als vostres clients com a integrador de Vocdoni, pagueu-ne els processos des del vostre moneder i limiteu el que gasta cadascuna."
+  de:
+    title: "Verwaltete Organisationen | Vocdoni"
+    description: "Stelle Sub-Organisationen für deine Kundschaft als Vocdoni-Integrator bereit und verwalte sie. Bezahle ihre Prozesse aus deinem Guthaben und begrenze, wie viel jede ausgeben darf."
+  el:
+    title: "Διαχειριζόμενοι οργανισμοί | Vocdoni"
+    description: "Δημιουργήστε και διαχειριστείτε υποοργανισμούς για τους πελάτες σας ως ενσωματωτής της Vocdoni, πληρώστε τις διαδικασίες τους από το πορτοφόλι σας και ορίστε όριο στις δαπάνες του καθενός."
+  es:
+    title: "Organizaciones gestionadas | Vocdoni"
+    description: "Crea y gestiona suborganizaciones para tus propios clientes como integrador de Vocdoni, paga sus procesos desde tu monedero y limita lo que gasta cada una."
+  eu:
+    title: "Kudeatutako erakundeak | Vocdoni"
+    description: "Hornitu eta kudeatu azpierakundeak zure bezeroentzat Vocdoni integratzaile gisa, ordaindu haien prozesuak zure diru-zorrotik eta mugatu bakoitzak gasta dezakeena."
+  fr:
+    title: "Organisations gérées | Vocdoni"
+    description: "Créez et gérez des sous-organisations pour vos propres clients en tant qu'intégrateur Vocdoni, payez leurs processus depuis votre portefeuille et plafonnez les dépenses de chacune."
+  hi:
+    title: "मैनेज किए गए संगठन | Vocdoni"
+    description: "Vocdoni इंटीग्रेटर के तौर पर अपने ग्राहकों के लिए उप-संगठन बनाएँ और मैनेज करें, उनकी प्रक्रियाओं का भुगतान अपने वॉलेट से करें और हर संगठन के खर्च की सीमा तय करें।"
+  it:
+    title: "Organizzazioni gestite | Vocdoni"
+    description: "Crea e gestisci sotto-organizzazioni per i tuoi clienti come integratore Vocdoni, paga i loro processi dal tuo portafoglio e limita la spesa di ciascuna."
+  pt:
+    title: "Organizações geridas | Vocdoni"
+    description: "Atribua e faça a gestão de sub-organizações para os seus clientes como integrador da Vocdoni, pague os processos delas a partir da sua carteira e limite o que cada uma pode gastar."
+  pt-br:
+    title: "Organizações gerenciadas | Vocdoni"
+    description: "Provisione e gerencie sub-organizações para seus próprios clientes como integrador da Vocdoni, pague os processos delas com a sua carteira e limite quanto cada uma pode gastar."
 ---
 
 > [!NOTE] Builds on Organizations

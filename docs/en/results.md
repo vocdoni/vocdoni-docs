@@ -3,6 +3,40 @@ title: Results
 lead: Read the tally for each question in a process at any time. Results are computed from the protocol and can be independently verified, so you can show live counts and a trustworthy final outcome.
 group: core_concepts
 order: 50
+seo:
+  en:
+    title: "Results | Vocdoni"
+    description: "Read live and final results for a Vocdoni voting process, including vote counts, per-question tallies and result finality."
+  ca:
+    title: "Resultats | Vocdoni"
+    description: "Consulteu els resultats en directe i els finals d'un procés de votació de Vocdoni, incloent el recompte de vots, el resum per pregunta i la fermesa final dels resultats."
+  de:
+    title: "Ergebnisse | Vocdoni"
+    description: "Lies Live- und finale Ergebnisse für einen Vocdoni-Abstimmungsprozess aus, einschließlich Stimmenanzahl, Auszählungen pro Frage und finaler Ergebniszuständigkeit."
+  el:
+    title: "Αποτελέσματα | Vocdoni"
+    description: "Διαβάστε ζωντανά και τελικά αποτελέσματα για μια διαδικασία ψηφοφορίας στο Vocdoni, συμπεριλαμβανομένων των μετρήσεων ψήφων, των αθροιστικών ανά ερώτηση και της τελικής οριστικοποίησης αποτελεσμάτων."
+  es:
+    title: "Resultados | Vocdoni"
+    description: "Consulta los resultados en tiempo real y los finales de un proceso de votación de Vocdoni: recuentos de votos, totales por pregunta y la confirmación final del resultado."
+  eu:
+    title: "Emaitzak | Vocdoni"
+    description: "Irakurri boto-ematearen prozesu baterako unean uneko eta azken emaitzak Vocdonin, boto-kontaketak, galdeko metaketak eta emaitzen behin betiko izaera barne."
+  fr:
+    title: "Résultats | Vocdoni"
+    description: "Consultez les résultats en direct et définitifs d’un processus de vote Vocdoni, y compris les décomptes des votes, les totaux par question et le caractère définitif des résultats."
+  hi:
+    title: "परिणाम | Vocdoni"
+    description: "Vocdoni की मतदान प्रक्रिया के लाइव और अंतिम परिणाम पढ़ें, जिनमें वोटों की संख्या, हर सवाल की गिनती और परिणाम की अंतिम स्थिति शामिल हैं।"
+  it:
+    title: "Risultati | Vocdoni"
+    description: "Leggi i risultati in tempo reale e quelli finali per un processo di voto Vocdoni, inclusi i conteggi dei voti, i riepiloghi per domanda e la certezza del risultato."
+  pt:
+    title: "Resultados | Vocdoni"
+    description: "Leia os resultados em tempo real e finais de um processo de votação na Vocdoni, incluindo contagens de votos, totais por pergunta e a definição final do resultado."
+  pt-br:
+    title: "Resultados | Vocdoni"
+    description: "Veja os resultados ao vivo e finais de um processo de votação da Vocdoni, incluindo contagem de votos, totais por pergunta e a confirmação final do resultado."
 ---
 
 > [!NOTE] Coming soon

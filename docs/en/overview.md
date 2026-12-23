@@ -31,6 +31,40 @@ reference:
       description: Read verifiable tallies.
       href: /developers/docs/results
       icon: list-checks
+seo:
+  en:
+    title: "Developer docs overview | Vocdoni"
+    description: "Understand how the Vocdoni API fits together: organizations, censuses, voting processes, results and jobs, and how to integrate verifiable voting."
+  ca:
+    title: "Panoràmica de la documentació per a desenvolupadors | Vocdoni"
+    description: "Descobriu com encaixa la Vocdoni API: organitzacions, censos, processos de votació, resultats i feines, i com integrar una votació verificable."
+  de:
+    title: "Überblick Entwicklerdokumentation | Vocdoni"
+    description: "Verstehe, wie die Vocdoni API zusammenpasst: Organisationen, Teilnehmerlisten, Abstimmungsprozesse, Ergebnisse und Jobs, und wie du eine verifizierbare Abstimmung integrierst."
+  el:
+    title: "Επισκόπηση για προγραμματιστές | Vocdoni"
+    description: "Κατανοήστε πώς συνδέονται μεταξύ τους το Vocdoni API: οργανισμοί, μητρώα, διαδικασίες ψηφοφορίας, αποτελέσματα και εργασίες, και πώς να ενσωματώσετε επαληθεύσιμη ψηφοφορία."
+  es:
+    title: "Resumen de la documentación para desarrolladores | Vocdoni"
+    description: "Descubre cómo encaja la API de Vocdoni: organizaciones, censos, procesos de votación, resultados y jobs, y cómo integrarla para unas votaciones verificables."
+  eu:
+    title: "Garatzeko dokumentazioaren ikuspegi orokorra | Vocdoni"
+    description: "Uler ezazu nola lotzen den Vocdoni APIa: erakundeak, erroldak, boto-ematearen prozesuak, emaitzak eta lanak, eta nola integratu egiaztagarriak diren boto-emateak."
+  fr:
+    title: "Aperçu de la documentation développeur | Vocdoni"
+    description: "Comprenez comment l’API Vocdoni s’assemble: organisations, listes électorales, processus de vote, résultats et jobs, et comment intégrer un vote vérifiable."
+  hi:
+    title: "डेवलपर दस्तावेज़ का परिचय | Vocdoni"
+    description: "समझें कि Vocdoni API के हिस्से आपस में कैसे जुड़ते हैं: संगठन, मतदाता सूचियाँ, मतदान प्रक्रियाएँ, परिणाम और जॉब्स, और सत्यापन योग्य मतदान को कैसे जोड़ा जाए।"
+  it:
+    title: "Panoramica per sviluppatori | Vocdoni"
+    description: "Capisci come si incastra la Vocdoni API: organizzazioni, censimenti, processi di voto, risultati e job, e come integrare un voto verificabile."
+  pt:
+    title: "Visão geral da documentação para dev | Vocdoni"
+    description: "Perceba como a Vocdoni API funciona em conjunto: organizações, listas de participantes, processos de votação, resultados e tarefas, e como integrar a votação verificável."
+  pt-br:
+    title: "Visão geral da documentação para desenvolvedores | Vocdoni"
+    description: "Entenda como a API da Vocdoni se encaixa: organizações, listas de participantes, processos de votação, resultados e jobs, e como integrar uma votação verificável."
 ---
 
 > [!WARNING] Alpha

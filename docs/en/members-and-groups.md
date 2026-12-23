@@ -3,6 +3,40 @@ title: Members and groups
 lead: Members are the people in your organization. Import them once, organize them into groups, and reuse them in the census of many processes.
 group: core_concepts
 order: 20
+seo:
+  en:
+    title: "Members and groups | Vocdoni"
+    description: "Import organization members in bulk, track async jobs, and organize members into groups you can turn into censuses."
+  ca:
+    title: "Membres i grups | Vocdoni"
+    description: "Importeu els membres de l'organització en massa, feu el seguiment dels treballs asíncrons i organitzeu els membres en grups que podeu convertir en censos."
+  de:
+    title: "Mitglieder und Gruppen | Vocdoni"
+    description: "Importiere Organisationsmitglieder gesammelt, verfolge asynchrone Jobs und ordne Mitglieder in Gruppen ein, aus denen du Teilnehmerlisten erstellen kannst."
+  el:
+    title: "Μέλη και ομάδες | Vocdoni"
+    description: "Εισάγετε μέλη οργανισμού μαζικά, παρακολουθήστε ασύγχρονες εργασίες και οργανώστε τα μέλη σε ομάδες που μπορείτε να μετατρέψετε σε μητρώα μελών."
+  es:
+    title: "Miembros y grupos | Vocdoni"
+    description: "Importa miembros de la organización en lote, sigue los trabajos asíncronos y organiza a los miembros en grupos que puedas convertir en censos."
+  eu:
+    title: "Kideak eta taldeak | Vocdoni"
+    description: "Inportatu erakundeko kideak masaka, jarraitu lan-eginkizun asinkronoei, eta antolatu kideak taldeetan, gero errolda bihur ditzakezun."
+  fr:
+    title: "Membres et groupes | Vocdoni"
+    description: "Importez des membres d'organisation en masse, suivez les tâches asynchrones et organisez les membres en groupes que vous pouvez transformer en listes électorales."
+  hi:
+    title: "सदस्य और ग्रुप | Vocdoni"
+    description: "संगठन के सदस्यों को एक साथ इम्पोर्ट करें, एसिंक जॉब्स पर नज़र रखें और सदस्यों को ऐसे ग्रुप में बाँटें जिन्हें आप मतदाता सूची में बदल सकते हैं।"
+  it:
+    title: "Membri e gruppi | Vocdoni"
+    description: "Importa i membri dell'organizzazione in blocco, gestisci i job asincroni e organizza i membri in gruppi che puoi trasformare in censimenti."
+  pt:
+    title: "Membros e grupos | Vocdoni"
+    description: "Importe membros da organização em massa, acompanhe as tarefas assíncronas e organize-os em grupos que pode transformar em listas de participantes."
+  pt-br:
+    title: "Membros e grupos | Vocdoni"
+    description: "Importe membros de organizações em lote, acompanhe jobs assíncronos e organize os membros em grupos que você pode transformar em listas de participantes."
 ---
 
 **Members** are an organization's people - your customer's voters. **Groups** are named subsets of

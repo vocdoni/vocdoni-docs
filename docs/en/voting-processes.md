@@ -3,6 +3,40 @@ title: Voting processes
 lead: A process is one authoring call that bundles shared settings, an inline census, and one or more questions - each question becomes its own on-chain election. Create it as a draft, publish it in one batch, then read results.
 group: core_concepts
 order: 40
+seo:
+  en:
+    title: "Voting processes | Vocdoni"
+    description: "Configure and publish voting processes with the Vocdoni API: election parameters, vote types, questions, bundles and status changes."
+  ca:
+    title: "Processos de votació | Vocdoni"
+    description: "Configureu i publiqueu processos de votació amb la Vocdoni API: paràmetres de l'elecció, tipus de vot, preguntes, paquets i canvis d'estat."
+  de:
+    title: "Abstimmungsprozesse | Vocdoni"
+    description: "Konfiguriere und veröffentliche Abstimmungsprozesse mit der Vocdoni API: Parameter der Abstimmung, Abstimmungstypen, Fragen, Bundles und Statusänderungen."
+  el:
+    title: "Διαδικασίες ψηφοφορίας | Vocdoni"
+    description: "Διαμορφώστε και δημοσιεύστε διαδικασίες ψηφοφορίας με το Vocdoni API: παραμέτρους εκλογής, τύπους ψήφων, ερωτήσεις, πακέτα και αλλαγές κατάστασης."
+  es:
+    title: "Procesos de votación | Vocdoni"
+    description: "Configura y publica procesos de votación con la API de Vocdoni: parámetros de la elección, tipos de voto, preguntas, bundles y cambios de estado."
+  eu:
+    title: "Boto-ematearen prozesuak | Vocdoni"
+    description: "Konfiguratu eta argitaratu boto-ematearen prozesuak Vocdoni APIarekin: hauteskundearen parametroak, boto-motak, galderak, bundle-ak eta egoera-aldaketak."
+  fr:
+    title: "Processus de vote | Vocdoni"
+    description: "Configurez et publiez des processus de vote avec l’API Vocdoni : paramètres d’élection, types de vote, questions, lots et changements de statut."
+  hi:
+    title: "मतदान प्रक्रियाएँ | Vocdoni"
+    description: "Vocdoni API से मतदान प्रक्रियाएँ कॉन्फ़िगर करें और प्रकाशित करें: चुनाव के पैरामीटर, वोट के प्रकार, सवाल, बंडल और स्थिति में बदलाव।"
+  it:
+    title: "Processi di voto | Vocdoni"
+    description: "Configura e pubblica processi di voto con la Vocdoni API: parametri di elezione, tipi di voto, domande, bundle e cambi di stato."
+  pt:
+    title: "Processos de votação | Vocdoni"
+    description: "Configure e publique processos de votação com a Vocdoni API: parâmetros da votação, tipos de voto, perguntas, bundles e alterações de estado."
+  pt-br:
+    title: "Processos de votação | Vocdoni"
+    description: "Configure e publique processos de votação com a API da Vocdoni: parâmetros da eleição, tipos de voto, perguntas, pacotes e mudanças de status."
 ---
 
 A **process** groups everything an election needs into a single object: shared settings (title,
