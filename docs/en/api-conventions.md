@@ -115,6 +115,26 @@ Reads pass through. A small set of writes stay reachable during the window: logi
 
 In TypeScript, `@vocdoni/api-client` (2.12.0 on) reads the header for you. A `VocdoniApiError` carries the window its response announced as `maintenance` (`{ from, until }`, both `Date` objects), next to `retryAfterMs`, and `parseMaintenanceWindow(value)` parses a raw `X-Maintenance-Window` value. Compare `err.code` with `ApiErrorCode.Maintenance` (`50304`) to recognize a refused write. `client.jobs.waitFor()` reads the window on every poll: when it starts before the deadline, the deadline moves to `timeoutMs` past the window end, because queued chain work waits for the window to end. `InfoResponse.maintenance` is typed from `@vocdoni/api-types` 2.11.0.
 
+## Identify your client
+
+Send `X-Vocdoni-Client: <name>/<version>` to tell us which client and version is calling, for example `my-integration/1.4.0`. It is
+optional, and we use it only to see which versions are in use and to announce deprecations. It never changes how a request is handled.
+
+The name takes lowercase letters, digits and hyphens, up to 40 characters. The version is a full [semantic version](https://semver.org).
+The whole value takes up to 80 characters. An invalid value is ignored. Browsers can send it too: CORS allows it.
+
+## Deprecations
+
+When a route, or the client version you send, is going away, its responses carry these headers. They are readable from a browser.
+
+| Header | Example | Meaning |
+| --- | --- | --- |
+| `Deprecation` | `@1798761600` | Deprecated since this Unix time ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)) |
+| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | May stop working after this date ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) |
+| `Link` | `<https://...>; rel="deprecation"` | What to change |
+
+Log a warning when a response carries `Deprecation`, so you hear about it before the sunset date.
+
 ## Multilanguage strings
 
 Every human-readable metadata string - election titles and descriptions, question titles, choice titles, and other display text - is a **multilanguage string**, not a plain string. It is an object keyed by [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) language code, plus a special `default` key used as the fallback when the reader's language is missing.
