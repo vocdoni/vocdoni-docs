@@ -130,7 +130,7 @@ The response carries the embedded checkout's `clientSecret` and `sessionId`.
 :::code-tabs
 
 ```bash
-# $SESSION: the token returned by POST /auth/login for an admin user
+# $SESSION: an admin session token (POST /auth/login; with a second factor, its challenge returns no token)
 curl -H "Authorization: Bearer $SESSION" -H "Content-Type: application/json" \
   -X POST "$B/organizations/$INTEGRATOR/wallet/topup" \
   -d '{"amountCents":5000,"returnURL":"https://example.org/billing"}'

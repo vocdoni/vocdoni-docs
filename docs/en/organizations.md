@@ -67,7 +67,8 @@ customer, use the integrator flow in [Managed organizations](/developers/docs/ma
 
 > [!NOTE] Session-only
 > Creating and updating an organization are not open to API keys - a `vsk_` key gets `403`. Call them
-> with a logged-in user's session token (`POST /auth/login`, or `client.auth.login()` in the SDK). As an
+> with a logged-in user's session token (`POST /auth/login`, or `client.auth.login()` in the SDK, plus its [second step](/developers/docs/sessions-and-mfa#signing-in-with-a-second-factor) when the
+> account has a second factor). As an
 > integrator, provision customers with [managed organizations](/developers/docs/managed-organizations).
 
 - **POST** `/organizations`
@@ -86,7 +87,7 @@ customer, use the integrator flow in [Managed organizations](/developers/docs/ma
 :::code-tabs
 
 ```bash
-# $SESSION: the token returned by POST /auth/login - an API key gets 403 here
+# $SESSION: a user session token (POST /auth/login; with a second factor, its challenge returns no token) - an API key gets 403 here
 curl -H "Authorization: Bearer $SESSION" -H "Content-Type: application/json" -X POST "$B/organizations" \
   -d '{
     "name": "Maple Street HOA",
@@ -98,7 +99,8 @@ curl -H "Authorization: Bearer $SESSION" -H "Content-Type: application/json" -X 
   }'
 ```
 ```ts
-// A client authenticated as a user (an API key gets 403 here)
+// A client authenticated as a user (an API key gets 403 here). Assumes no second factor:
+// with one, login returns an MfaChallenge (mfaRequired) instead of a token.
 const session = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}' })
 session.setAuthToken((await session.auth.login(email, password)).token)
 
