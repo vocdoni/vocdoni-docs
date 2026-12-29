@@ -61,7 +61,8 @@ on its own, without a password: `POST /auth/passkey/options`, then `POST /auth/p
 A session lasts at most 30 days after its last interactive authentication (a sign-in or a step-up).
 `POST /auth/refresh` renews the token within that limit, but `expirity` does not reflect it: a token can stop
 working before its `expirity`. Past the limit, every endpoint that needs a session, `GET /users/me` included,
-answers `401` with code `40195`: sign in again.
+answers `401` with code `40195` while the token itself is still valid; a token past its own `expirity` answers
+`401` with code `40001`. Either way, sign in again.
 
 ## Step-up
 
@@ -77,15 +78,15 @@ Refresh the current session with `POST /auth/stepup` (`{"method": "otp", "code":
 stored token with it before retrying, as the old one still answers `40194`. A user without a second factor
 steps up by signing in again.
 
-Adding or removing a factor, or changing the email or password, ends the user's other sessions: only the
+Adding or removing a factor, changing the email or password, or setting a first password ends the user's other sessions: only the
 client that made the change gets a replacement token, and the others answer `401` with code `40001`.
 
 ## Organizations that require MFA
 
 An admin can require a second factor from every member with `PUT /organizations/{address}/mfa`
 (`{"required": true}`); the admin's own session must be fresh and verified with a second factor. From then
-on, a member session without a verified second factor gets `403` on the routes with the organization's
-address in the path, on integrator routes and when creating a sub-organization:
+on, a member session without a verified second factor gets `403` on the routes that need a session and
+have the organization's address in the path (public ones such as `GET /organizations/{address}` still answer), on integrator routes and when creating a sub-organization:
 
 - `40196`: the user has no second factor yet; they must enroll one, then sign in again, as enrolling ends
   their other sessions (`401`, `40001` on the old token).

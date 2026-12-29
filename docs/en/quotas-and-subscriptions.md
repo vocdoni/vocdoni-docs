@@ -122,7 +122,8 @@ const { balanceCents, history } = await client.organizations.getWallet(integrato
 ### Topping up
 
 A top-up opens a one-time Stripe checkout for an amount between €1 and €100 000 (`amountCents`, VAT
-excluded; Stripe adds VAT at checkout). It needs an Admin **user session**: an API key cannot top up.
+excluded; Stripe adds VAT at checkout). It needs an Admin **user session**: an API key cannot top up. With a second factor, the sign-in takes a
+[second step](/developers/docs/sessions-and-mfa#signing-in-with-a-second-factor).
 The response carries the embedded checkout's `clientSecret` and `sessionId`.
 
 - **POST** `/organizations/{address}/wallet/topup`

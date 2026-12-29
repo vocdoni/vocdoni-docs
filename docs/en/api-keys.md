@@ -124,7 +124,7 @@ curl -H "Authorization: Bearer $SESSION" -X DELETE "$B/integrator/organizations/
 ```
 ```ts
 // A client authenticated with an admin's session token, not an API key. Assumes no second factor:
-// with one, login returns an MfaChallenge (mfaRequired) instead of a token.
+// with one, login returns an MFA challenge (`mfaRequired`) instead of a token.
 const admin = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}' })
 admin.setAuthToken((await admin.auth.login(email, password)).token)
 

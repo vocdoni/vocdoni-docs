@@ -100,7 +100,7 @@ curl -H "Authorization: Bearer $SESSION" -H "Content-Type: application/json" -X 
 ```
 ```ts
 // A client authenticated as a user (an API key gets 403 here). Assumes no second factor:
-// with one, login returns an MfaChallenge (mfaRequired) instead of a token.
+// with one, login returns an MFA challenge (`mfaRequired`) instead of a token.
 const session = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}' })
 session.setAuthToken((await session.auth.login(email, password)).token)
 
