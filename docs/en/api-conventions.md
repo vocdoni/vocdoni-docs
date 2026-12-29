@@ -123,6 +123,9 @@ optional, and we use it only to see which versions are in use and to announce de
 The name takes lowercase letters, digits and hyphens, up to 40 characters. The version is a full [semantic version](https://semver.org).
 The whole value takes up to 80 characters. An invalid value is ignored. Browsers can send it too: CORS allows it.
 
+In TypeScript, `@vocdoni/api-client` (2.13.0 on) sends `api-client/<version>` for you. In a browser it leaves it out of public reads, which
+would otherwise need a preflight. If a proxy of yours refuses unknown headers, set `clientHeader: false`.
+
 ## Deprecations
 
 When a route, or the client version you send, is going away, its responses carry these headers. They are readable from a browser.
@@ -134,6 +137,9 @@ When a route, or the client version you send, is going away, its responses carry
 | `Link` | `<https://...>; rel="deprecation"` | What to change |
 
 Log a warning when a response carries `Deprecation`, so you hear about it before the sunset date.
+
+`@vocdoni/api-client` (2.13.0 on) does it for you, with one `console.warn` per notice. Pass `onDeprecation: ({ since, sunset, link }) => { ... }`
+to send it to your own logs instead.
 
 ## Multilanguage strings
 
