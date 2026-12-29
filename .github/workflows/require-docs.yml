@@ -39,8 +39,7 @@ jobs:
             const BOTS = ['dependabot[bot]', 'renovate[bot]', 'github-actions[bot]']
             const BUMP = /^\s*["']?[\w./@-]+["']?\s*:\s*(["']?)(?:minor|major)\1\s*(?:\s#.*)?$/m
             const BREAKING_ENTRY = /^breaking:\s*true\s*(?:\s#.*)?$/m
-            const ENTRY_PATH = new RegExp('^changelog/(?:unreleased|v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?|\\d{4}-\\d{2}-\\d{2})'
-              + '/(?!index\\.md$)[^/]+\\.md$')
+            const ENTRY_PATH = /^changelog\/(?!README\.md$)[^/]+\.md$/
 
             const filesOf = (ref) => github.paginate(github.rest.pulls.listFiles, { ...ref, per_page: 100 })
 
@@ -125,10 +124,10 @@ jobs:
               const entries = (await filesOf(ref)).filter(
                 (f) => ['added', 'modified', 'renamed'].includes(f.status) && ENTRY_PATH.test(f.filename)
               )
-              // Read at the PR's head, as a promotion may have moved the entry since.
+              // Read at the PR's head, as the entry may have been edited since.
               marked = await anyMatches(entries, docsRepo, docs.head.sha, BREAKING_ENTRY)
             }
             if (needsEntry && !marked) {
-              return core.setFailed('Breaking PR: its docs PR must add changelog/unreleased/<slug>.md with "breaking: true".')
+              return core.setFailed('Breaking PR: its docs PR must add changelog/<slug>.md with "breaking: true".')
             }
             core.info('The Docs: line is valid.')

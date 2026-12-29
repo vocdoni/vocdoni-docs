@@ -1,7 +1,7 @@
 import Slugger from 'github-slugger'
 import { toString } from 'mdast-util-to-string'
 import assert from 'node:assert/strict'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { visit } from 'unist-util-visit'
@@ -14,8 +14,6 @@ const GROUPS = ['get_started', 'core_concepts', 'integrator_platform']
 // The locales vocdoni.io serves (its locales/index.ts).
 const LOCALES = ['en', 'ca', 'de', 'el', 'es', 'eu', 'fr', 'hi', 'it', 'pt', 'pt-br']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const DAY = /^\d{4}-\d{2}-\d{2}$/
-const FOLDER = /^(?:v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?|\d{4}-\d{2}-\d{2})$/
 // vocdoni.io generates this page from changelog/.
 const GENERATED = 'changelog'
 const DOCS_LINK = /^\/developers\/docs(?:\/([a-z0-9-]+))?(?:#(.+))?$/
@@ -146,43 +144,25 @@ describe('docs pages', () => {
 })
 
 describe('changelog', () => {
-  const folders = readdirSync(CHANGELOG, { withFileTypes: true }).filter((entry) => entry.isDirectory())
+  const names = readdirSync(CHANGELOG).filter((name) => name !== 'README.md')
 
-  it('has only unreleased/ and version folders', () => {
-    for (const { name } of folders) assert.ok(name === 'unreleased' || FOLDER.test(name), `changelog/${name}`)
-  })
-
-  it('dates every version', () => {
-    for (const { name } of folders) {
-      if (name === 'unreleased') continue
-      const index = path.join(CHANGELOG, name, 'index.md')
-      assert.ok(existsSync(index), `changelog/${name}/index.md is missing`)
-      const { date } = read(index).data
-      // YAML turns 2026-02-30 into March 2, so the day read must also be the day written.
-      const day = date instanceof Date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : null
-      const valid = day !== null && new RegExp(`^date: +${day}\\b`, 'm').test(readFileSync(index, 'utf8'))
-      assert.ok(valid, `changelog/${name}/index.md: date must be a valid YYYY-MM-DD, unquoted`)
-      if (DAY.test(name)) assert.equal(day, name, `changelog/${name}/index.md: date must be the folder's`)
+  it('has only <slug>.md files', () => {
+    for (const name of names) {
+      const ok = name.endsWith('.md') && SLUG.test(name.slice(0, -3)) && lstatSync(path.join(CHANGELOG, name)).isFile()
+      assert.ok(ok, `changelog/${name}: an entry is changelog/<slug>.md, see changelog/README.md`)
     }
   })
 
   it('has a title and a text in every entry, and breaking only as a boolean', () => {
-    for (const { name } of folders) {
-      for (const file of markdownIn(path.join(CHANGELOG, name))) {
-        const id = `changelog/${name}/${file}`
-        assert.ok(SLUG.test(file.replace(/\.md$/, '')), `${id}: not <slug>.md`)
-        if (file === 'index.md') {
-          assert.notEqual(name, 'unreleased', `${id}: only version folders have an index`)
-          continue
-        }
-        const { data, body } = read(path.join(CHANGELOG, name, file))
-        assert.ok(isText(data.title) && isText(body), `${id}: needs a title and a text`)
-        assert.ok(['undefined', 'boolean'].includes(typeof data.breaking), `${id}: breaking must be true or false`)
-        visit(parser.parse(body), 'heading', ({ depth }) => {
-          assert.ok(depth >= 4, `${id}: use #### or deeper, the page owns the levels above`)
-        })
-        checkLinks(id, linksIn(body))
-      }
+    for (const name of names) {
+      const id = `changelog/${name}`
+      const { data, body } = read(path.join(CHANGELOG, name))
+      assert.ok(isText(data.title) && isText(body), `${id}: needs a title and a text`)
+      assert.ok(['undefined', 'boolean'].includes(typeof data.breaking), `${id}: breaking must be true or false`)
+      visit(parser.parse(body), 'heading', ({ depth }) => {
+        assert.ok(depth >= 4, `${id}: use #### or deeper, the page owns the levels above`)
+      })
+      checkLinks(id, linksIn(body))
     }
   })
 })
