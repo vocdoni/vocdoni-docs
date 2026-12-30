@@ -130,7 +130,7 @@ it('rethrows an API error that is not a 404', async () => {
 const breakingPr = { title: 'feat(api)!: x', files: [{ filename: 'db/x.go' }], body: DOCS_3 }
 const entry = (more: Partial<File> = {}): Pull => ({
   files: [
-    { filename: 'changelog/unreleased/x.md', status: 'added', content: '---\ntitle: X\nbreaking: true\n---\n\nText\n', ...more },
+    { filename: 'changelog/x.md', status: 'added', content: '---\ntitle: X\nbreaking: true\n---\n\nText\n', ...more },
   ],
 })
 
@@ -146,11 +146,8 @@ it('reads breaking in the frontmatter only', async () => {
   assert.match((await run(SAAS, breakingPr, { 3: entry({ content }) }))!, /breaking: true/)
 })
 
-it('takes an entry from unreleased/ or a version folder, never an index or a removed file', async () => {
-  for (const filename of ['changelog/v4.1.0/x.md', 'changelog/2026-12-23/x.md']) {
-    assert.equal(await run(SAAS, breakingPr, { 3: entry({ filename }) }), null, filename)
-  }
-  for (const filename of ['changelog/v4.1.0/index.md', 'changelog/other/x.md', 'docs/en/x.md']) {
+it('takes an entry of changelog/, never the README, another folder or a removed file', async () => {
+  for (const filename of ['changelog/README.md', 'changelog/other/x.md', 'docs/en/x.md']) {
     assert.match((await run(SAAS, breakingPr, { 3: entry({ filename }) }))!, /breaking: true/, filename)
   }
   for (const status of ['modified', 'renamed']) {
