@@ -112,6 +112,11 @@ const { belongsToProcess, questions } = await client.elections.check(processId, 
 const question = questions.find((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 if (!belongsToProcess || !question?.upstreamId) throw new Error('Cannot vote')
 
+// The metadata hashes the vote attests (@vocdoni/api-voting 1.4.0 and later), from the same read
+// the ballot is rendered from
+const process = await client.elections.get(processId)
+const { metadataHash } = process.questions.find((q) => q.upstreamId === question.upstreamId)!
+
 // 3. Get a CSP signature over a fresh ephemeral address for that question's election
 const signer = new EphemeralSigner()
 const { signature, weight } = await client.elections.sign(processId, {
@@ -128,6 +133,8 @@ const jobId = await voting.vote({
   signer,
   cspSignature: signature,
   cspWeight: weight,
+  metadataHash, // a process with commitMetadataHash refuses a vote without it (409, 40908)
+  parentMetadataHash: process.metadataHash,
 })
 const job = await client.jobs.waitFor(jobId)
 console.log('voteID:', job.result?.voteID)
