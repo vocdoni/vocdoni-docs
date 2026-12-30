@@ -22,3 +22,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+
+  # vocdoni.io's own workflow at its main, on purpose: the docs must build with the renderer production runs.
+  site:
+    needs: content
+    uses: vocdoni/vocdoni.io/.github/workflows/site.yml@main
+    with:
+      env: ${{ github.event_name == 'push' && 'dev' || 'preview' }}
+      docs_sha: ${{ github.sha }}
+    secrets: inherit
