@@ -765,17 +765,6 @@ true only once the vote is found on chain, so it lags behind `hasSigned` until t
 CSP never learns the nullifier: there, `hasSigned` is the only signal the backend has, and it shows the ballot was signed, not that
 the vote reached the chain.
 
-Looking up whether specific members voted is an admin task, not a voter one:
-
-- **GET** `/processes/{processId}/participants`
-- **GET** `/processes/{processId}/participants/{participantId}`
-
-The list (`client.elections.participants()`) requires a manager/admin of the owning organization, or a
-`voting:write` API key. It matches organization members by one field (`email`, `phone`,
-`memberNumber` or `nationalId`) and reports each match's per-question voted status. The
-single-participant endpoint is public, but a placeholder for now: it validates the ids and always
-returns `null`.
-
 ### Why a question is not votable
 
 Per question, `/check` answers two different things:
@@ -849,6 +838,65 @@ try {
   // sign again without the ballots whose upstreamId is in `refused`
 }
 ```
+
+## Who voted
+
+Looking up who voted is an admin task, not a voter one:
+
+- **GET** `/processes/{processId}/voters`
+- **GET** `/processes/{processId}/participants`
+- **GET** `/processes/{processId}/participants/{participantId}`
+
+The first two require a manager/admin of the owning organization, or an API key with the scopes below:
+
+| Endpoint | SDK method | API key scopes | Answers |
+| --- | --- | --- | --- |
+| `/voters` | `client.elections.voters` | `voting:write` **and** `members:write` | The paginated [list of members the CSP signed a ballot for](#listing-the-voters). |
+| `/participants` | `client.elections.participants` | `voting:write` | The organization members matching one field (`email`, `phone`, `memberNumber` or `nationalId`), each with its per-question voted status. |
+
+The single-participant endpoint is public, but a placeholder for now: it validates the ids and always
+returns `null`.
+
+### Listing the voters
+
+`/voters` returns the members the CSP signed a ballot for on at least one published question, latest
+signature first. It takes `page` (default 1), `limit` (default 10, at most 100) and `questionId`, which
+narrows the list to one published question (any other value is `400`, error code `40010`):
+
+:::code-tabs
+
+```bash
+curl -s -H "Authorization: Bearer $TOKEN" "$B/processes/$PROCESS/voters?page=1&limit=50"
+# -> { "voters": [ { "memberId": "...", "name": "Ada", "surname": "Lovelace",
+#                    "email": "ada@example.org", "memberNumber": "A-101",
+#                    "questions": [ { "questionId": "...", "upstreamId": "...",
+#                                     "hasSigned": true, "hasVoted": true } ] } ],
+#      "pagination": { "currentPage": 1, "lastPage": 1, "totalItems": 1, ... } }
+```
+```ts
+const { voters, pagination } = await client.elections.voters(processId, { page: 1, limit: 50 })
+```
+:::
+
+Each entry reports every question in scope, with `hasSigned` and `hasVoted` as in
+[Voter status](#voter-status). `hasVotedUnknown: true` appears when the chain could not be asked: then
+`hasVoted` is not reliable, so ask again. A member who has since left the organization is listed with
+`memberId` and `questions` only. A draft process returns an empty page, unless its census is anonymous or
+`questionId` is set.
+
+To follow a vote live, poll page 1: every request reads current data, and new voters come first. Voting
+again moves a member back to the top, so walking the pages while the vote is open can repeat or skip
+someone. `pagination.totalItems` is the exact number of members with a signed ballot, which can be higher
+than the number of votes on chain.
+
+### When the voters stay private
+
+Both `/voters` and `/participants` refuse a process whose voters must not be revealed:
+
+| Status | Code | When |
+| --- | --- | --- |
+| `403` | `40049` | The census is [anonymous](/developers/docs/census#anonymous-voting). Permanent. |
+| `409` | `40915` | A published question is `secretUntilTheEnd` and not every published question has ended (`ENDED`, `RESULTS` or `CANCELED`). Retry after the end. |
 
 ## Doing the signing yourself
 
