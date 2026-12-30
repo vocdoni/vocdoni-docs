@@ -120,16 +120,17 @@ In TypeScript, `@vocdoni/api-client` (2.12.0 on) reads the header for you. A `Vo
 Send `X-Vocdoni-Client: <name>/<version>` to tell us which client and version is calling, for example `my-integration/1.4.0`. It is
 optional, and we use it only to see which versions are in use and to announce deprecations. It never changes how a request is handled.
 
-The name takes lowercase letters, digits and hyphens, up to 40 characters. The version is a full [semantic version](https://semver.org).
-The whole value takes up to 80 characters. An invalid value is ignored. Browsers can send it too: CORS allows it.
+The name takes lowercase letters, digits and hyphens, up to 40 characters. The version is a full [semantic version](https://semver.org),
+each number up to 9 digits. The whole value takes up to 80 characters. An invalid value is ignored. Browsers can send it too: CORS allows it.
 
 ## Deprecations
 
-When a route, or the client version you send, is going away, its responses carry these headers. They are readable from a browser.
+When a route is going away, its responses carry these headers, whether or not you identify your client. So do the responses to a version of
+a Vocdoni client, such as `@vocdoni/api-client`, that is going away. They are readable from a browser.
 
 | Header | Example | Meaning |
 | --- | --- | --- |
-| `Deprecation` | `@1798761600` | Deprecated since this Unix time ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)) |
+| `Deprecation` | `@1798761600` | Deprecated from this Unix time, which may be in the future ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)) |
 | `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | May stop working after this date ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) |
 | `Link` | `<https://...>; rel="deprecation"` | What to change |
 
