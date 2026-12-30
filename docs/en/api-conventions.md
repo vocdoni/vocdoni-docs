@@ -123,6 +123,10 @@ optional, and we use it only to see which versions are in use and to announce de
 The name takes lowercase letters, digits and hyphens, up to 40 characters. The version is a full [semantic version](https://semver.org),
 each number up to 9 digits. The whole value takes up to 80 characters. An invalid value is ignored. Browsers can send it too: CORS allows it.
 
+In TypeScript, `@vocdoni/api-client` (2.14.0 on) sends `api-client/<version>` for you. In a browser or a Cloudflare Worker, only requests with
+`Authorization` or a JSON body carry it, so public reads need no extra preflight. If a proxy of yours refuses unknown headers, pass
+`clientHeader: false` to the `VocdoniApiClient` constructor.
+
 ## Deprecations
 
 When a route is going away, its responses carry these headers, whether or not you identify your client. So do the responses to a version of
@@ -135,6 +139,10 @@ a Vocdoni client, such as `@vocdoni/api-client`, that is going away. They are re
 | `Link` | `<https://...>; rel="deprecation"` | What to change |
 
 Log a warning when a response carries `Deprecation`, so you hear about it before the sunset date.
+
+`@vocdoni/api-client` (2.14.0 on) does it for you, with one `console.warn` per link and client. To send it to your own logs instead, pass
+`onDeprecation: ({ since, sunset, link }) => { ... }` to the `VocdoniApiClient` constructor. All three fields are optional; `since` and
+`sunset` are `Date` objects.
 
 ## Multilanguage strings
 
