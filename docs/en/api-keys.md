@@ -107,8 +107,10 @@ carries the voter's own credential - see [Casting votes](/developers/docs/castin
 Review and revoke keys in the API Dashboard of the environment you call (see
 [environments](/developers/docs/api-conventions#environments)). The same operations are
 available programmatically for multi-tenant provisioning. They are **session-only**: an API key cannot
-manage keys, so authenticate as an admin user (`POST /auth/login`) and send that session token instead
-of a `vsk_` key.
+manage keys, so authenticate as an admin user (`POST /auth/login`, plus its
+[second step](/developers/docs/sessions-and-mfa#signing-in-with-a-second-factor) when the account has a second factor) and send that session token instead
+of a `vsk_` key. Creating or deleting a key needs a session that authenticated in the last 10 minutes
+(see [step-up](/developers/docs/sessions-and-mfa#step-up)).
 
 - **GET** `/integrator/organizations/{address}/apikeys`
 - **DELETE** `/integrator/organizations/{address}/apikeys/{keyID}`
@@ -116,12 +118,13 @@ of a `vsk_` key.
 :::code-tabs
 
 ```bash
-# $SESSION: the token returned by POST /auth/login for an admin user
+# $SESSION: an admin session token (POST /auth/login; with a second factor, its challenge returns no token)
 curl -H "Authorization: Bearer $SESSION" "$B/integrator/organizations/$ORG/apikeys"                  # list
 curl -H "Authorization: Bearer $SESSION" -X DELETE "$B/integrator/organizations/$ORG/apikeys/$KEYID" # revoke
 ```
 ```ts
-// A client authenticated with an admin's session token, not an API key
+// A client authenticated with an admin's session token, not an API key. Assumes no second factor:
+// with one, login returns an MFA challenge (`mfaRequired`) instead of a token.
 const admin = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}' })
 admin.setAuthToken((await admin.auth.login(email, password)).token)
 

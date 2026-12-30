@@ -122,7 +122,8 @@ const { balanceCents, history } = await client.organizations.getWallet(integrato
 ### Topping up
 
 A top-up opens a one-time Stripe checkout for an amount between €1 and €100 000 (`amountCents`, VAT
-excluded; Stripe adds VAT at checkout). It needs an Admin **user session**: an API key cannot top up.
+excluded; Stripe adds VAT at checkout). It needs an Admin **user session**: an API key cannot top up. With a second factor, the sign-in takes a
+[second step](/developers/docs/sessions-and-mfa#signing-in-with-a-second-factor).
 The response carries the embedded checkout's `clientSecret` and `sessionId`.
 
 - **POST** `/organizations/{address}/wallet/topup`
@@ -130,7 +131,7 @@ The response carries the embedded checkout's `clientSecret` and `sessionId`.
 :::code-tabs
 
 ```bash
-# $SESSION: the token returned by POST /auth/login for an admin user
+# $SESSION: an admin session token (POST /auth/login; with a second factor, its challenge returns no token)
 curl -H "Authorization: Bearer $SESSION" -H "Content-Type: application/json" \
   -X POST "$B/organizations/$INTEGRATOR/wallet/topup" \
   -d '{"amountCents":5000,"returnURL":"https://example.org/billing"}'
