@@ -97,7 +97,7 @@ Elsewhere a blocked member is treated as a non-member: `POST /processes` and `GE
 
 `GET /users/me` and `GET /auth/addresses` still list every organization, and mark the blocked ones
 (`mfaBlocked`: `enroll` or `stepup`). A member cannot remove their last factor while one of their
-organizations requires MFA (`409`, `40198`).
+organizations requires MFA (`409`, `40201`).
 
 ## Error codes
 
@@ -112,5 +112,5 @@ organizations requires MFA (`409`, `40198`).
 | `40195` | 401 | Session older than 30 days: sign in again. |
 | `40196` | 403 | The organization requires MFA and the user has no second factor. |
 | `40197` | 403 | The organization requires MFA and this session did not verify it. |
-| `40198` | 409 | The last factor cannot be removed while an organization requires MFA. |
+| `40201` | 409 | The last factor cannot be removed while an organization requires MFA. |
 | `50306` | 503 | Second factors are not configured on this server. |
